@@ -1,9 +1,11 @@
+import Link from "next/link";
 import type { ButtonHTMLAttributes } from "react";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
+  href?: string;
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
@@ -19,13 +21,14 @@ export function Button({
   variant = "primary",
   className = "",
   type = "button",
+  href,
   ...props
 }: ButtonProps) {
-  return (
-    <button
-      type={type}
-      className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 ${variantClasses[variant]} ${className}`}
-      {...props}
-    />
-  );
+  const classes = `inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 ${variantClasses[variant]} ${className}`;
+
+  if (href) {
+    return <Link href={href} className={classes}>{props.children}</Link>;
+  }
+
+  return <button type={type} className={classes} {...props} />;
 }

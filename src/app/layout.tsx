@@ -13,8 +13,8 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "YT Cloud",
-  description: "Fast, polished video processing in the cloud.",
+  title: "yt-cloud — Your personal vault",
+  description: "Private, browser-local file encoding backed by your YouTube account.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
