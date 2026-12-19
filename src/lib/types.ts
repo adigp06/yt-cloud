@@ -7,14 +7,17 @@ export interface Folder {
 
 export interface VaultFile {
   id: string;
+  userId: string;
   folderId: string | null;
   name: string;
-  videoId: string;
+  mimeType: string;
   size: number;
-  checksum: string;
+  videoId: string;
+  checksumSha256: string;
+  blockSize: number;
   createdAt: string;
-  updatedAt: string;
 }
+
 
 export interface CreateFolderInput {
   name: string;
@@ -23,9 +26,11 @@ export interface CreateFolderInput {
 export interface SaveFileInput {
   folderId?: string | null;
   name: string;
-  videoId: string;
+  mimeType: string;
   size: number;
-  checksum: string;
+  videoId: string;
+  checksumSha256: string;
+  blockSize: number;
 }
 
 export interface StorageProgressCallback {

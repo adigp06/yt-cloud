@@ -38,8 +38,9 @@ export class YouTubeProvider extends StorageProvider {
     title: string,
     onProgress?: StorageProgressCallback,
   ): Promise<string> {
-    if (blob.type !== "video/mp4") {
-      throw new TypeError("YouTubeProvider only accepts MP4 video blobs.");
+    const videoType = blob.type.split(";", 1)[0].toLowerCase();
+    if (videoType !== "video/mp4" && videoType !== "video/webm") {
+      throw new TypeError("YouTubeProvider only accepts MP4 or WebM video blobs.");
     }
 
     const metadata = {
@@ -57,8 +58,8 @@ export class YouTubeProvider extends StorageProvider {
     const body = new Blob([
       `--${separator}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,
       JSON.stringify(metadata),
-      `\r\n--${separator}\r\nContent-Type: video/mp4\r\n\r\n`,
-      blob,
+      `\r\n--${separator}\r\nContent-Type: ${videoType}\r\n\r\n`,
+      blob.slice(0, blob.size, videoType),
       `\r\n--${separator}--`,
     ]);
 
